@@ -141,8 +141,8 @@ export function HomePage() {
 
       {/* Institutional Credentials Strip */}
       <section className="border-b border-[#E5DCCB] bg-white">
-        <div className="mx-auto grid max-w-7xl divide-y divide-[#EFE8DA] px-4 sm:grid-cols-2 sm:divide-x sm:divide-y-0 sm:px-6 lg:grid-cols-4 lg:px-8">
-          <div className="flex items-start gap-3.5 py-6 sm:px-5 first:sm:pl-0">
+        <StaggerGroup className="mx-auto grid max-w-7xl divide-y divide-[#EFE8DA] px-4 sm:grid-cols-2 sm:divide-x sm:divide-y-0 sm:px-6 lg:grid-cols-4 lg:px-8">
+          <StaggerItem className="flex items-start gap-3.5 py-6 sm:px-5 first:sm:pl-0">
             <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#148F8D]" aria-hidden="true" />
             <div>
               <p className="font-serif text-base font-semibold text-[#163A5F]">501(c)(3) Nonprofit</p>
@@ -150,8 +150,8 @@ export function HomePage() {
                 Tax-deductible contributions supporting Michigan foster youth
               </p>
             </div>
-          </div>
-          <div className="flex items-start gap-3.5 py-6 sm:px-5">
+          </StaggerItem>
+          <StaggerItem className="flex items-start gap-3.5 py-6 sm:px-5">
             <Award className="mt-0.5 h-5 w-5 shrink-0 text-[#C49337]" aria-hidden="true" />
             <div>
               <p className="font-serif text-base font-semibold text-[#163A5F]">MDHHS Licensed</p>
@@ -159,8 +159,8 @@ export function HomePage() {
                 Licensed Michigan child-placing agency upholding strict child safety
               </p>
             </div>
-          </div>
-          <div className="flex items-start gap-3.5 py-6 sm:px-5">
+          </StaggerItem>
+          <StaggerItem className="flex items-start gap-3.5 py-6 sm:px-5">
             <Building2 className="mt-0.5 h-5 w-5 shrink-0 text-[#163A5F]" aria-hidden="true" />
             <div>
               <p className="font-serif text-base font-semibold text-[#163A5F]">3 Michigan Counties</p>
@@ -168,8 +168,8 @@ export function HomePage() {
                 Offices in Wayne (Detroit), Macomb (Warren), and Oakland Counties
               </p>
             </div>
-          </div>
-          <div className="flex items-start gap-3.5 py-6 sm:px-5 last:sm:pr-0">
+          </StaggerItem>
+          <StaggerItem className="flex items-start gap-3.5 py-6 sm:px-5 last:sm:pr-0">
             <Heart className="mt-0.5 h-5 w-5 shrink-0 text-[#C49337]" aria-hidden="true" />
             <div>
               <p className="font-serif text-base font-semibold text-[#163A5F]">Whole-Child Focus</p>
@@ -177,8 +177,8 @@ export function HomePage() {
                 Arts, vocational trades, tutoring, life skills &amp; mentorship
               </p>
             </div>
-          </div>
-        </div>
+          </StaggerItem>
+        </StaggerGroup>
       </section>
 
       {/* Who We Are — 50/50 Classic Editorial Split */}
