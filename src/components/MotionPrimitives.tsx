@@ -66,18 +66,18 @@ export function TextReveal({
     hidden: {},
     visible: {
       transition: {
-        staggerChildren: 0.045,
-        delayChildren: delay,
+        staggerChildren: 0.065,
+        delayChildren: immediate ? 0.18 : delay,
       },
     },
   }
 
   const wordVariants = {
-    hidden: { y: '115%', opacity: 0 },
+    hidden: { y: '120%', opacity: 0 },
     visible: {
       y: '0%',
       opacity: 1,
-      transition: { duration: 0.65, ease: CLASSIC_EASE },
+      transition: { duration: 0.78, ease: CLASSIC_EASE },
     },
   }
 
@@ -184,20 +184,22 @@ export function PhotoReveal({
         viewport: { once: true, amount: 0.2 },
       }
 
+  const effectiveDelay = immediate ? Math.max(delay, 0.22) : delay
+
   return (
     <motion.div
-      initial={{ clipPath: 'inset(0% 0% 100% 0%)', opacity: 0.85 }}
+      initial={{ clipPath: 'inset(0% 0% 100% 0%)', opacity: 0.7 }}
       {...animProps}
-      transition={{ duration: 0.9, delay, ease: CLASSIC_EASE }}
+      transition={{ duration: 1.05, delay: effectiveDelay, ease: CLASSIC_EASE }}
       className={`overflow-hidden ${className}`}
     >
       <motion.img
         src={src}
         alt={alt}
         loading={loading}
-        initial={{ scale: 1.12 }}
+        initial={{ scale: 1.16 }}
         {...imgAnimProps}
-        transition={{ duration: 1.1, delay, ease: CLASSIC_EASE }}
+        transition={{ duration: 1.25, delay: effectiveDelay, ease: CLASSIC_EASE }}
         className={imgClassName}
       />
     </motion.div>
