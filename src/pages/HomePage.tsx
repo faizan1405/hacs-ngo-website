@@ -29,30 +29,40 @@ const FIVE_PILLARS = [
   {
     number: '01',
     icon: Palette,
+    image: '/images/program-creative-arts.png',
+    alt: 'Creative Arts — painting, drawing, mixed media, and design',
     title: 'Creative Arts Programs',
     description: 'Self-expression through painting, drawing, mixed media, and design',
   },
   {
     number: '02',
     icon: Wrench,
+    image: '/images/program-vocational-trades.jpg',
+    alt: 'Vocational Trades — hands-on training in skilled trades',
     title: 'Vocational Trades & Certification Prep',
     description: 'Hands-on training in skilled trades for real career readiness',
   },
   {
     number: '03',
     icon: BookOpen,
+    image: '/images/program-academic-support.jpg',
+    alt: 'Academic Support — youth studying together with books and laptops',
     title: 'Academic & Tutoring Support',
     description: 'Ensuring no young person falls behind academically',
   },
   {
     number: '04',
     icon: Compass,
+    image: '/images/program-life-skills.jpg',
+    alt: 'Life Skills & Self-Esteem — youth and mentor cooking together',
     title: 'Life Skills & Self-Esteem Development',
     description: 'Budgeting, communication, conflict resolution, and personal growth',
   },
   {
     number: '05',
     icon: Users,
+    image: '/images/program-mentorship.jpg',
+    alt: 'Community Mentorship — mentor walking with youth in park',
     title: 'Community Mentorship',
     description: 'Connecting youth with mentors who invest in their journey',
   },
@@ -236,26 +246,36 @@ export function HomePage() {
           </div>
 
           <StaggerGroup className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {FIVE_PILLARS.map((pillar) => {
+            {FIVE_PILLARS.map((pillar, idx) => {
               const Icon = pillar.icon
               return (
                 <StaggerItem key={pillar.title} className="h-full">
-                  <article className="group flex h-full flex-col justify-between rounded-sm border border-[#E5DCCB] bg-[#FCFBF8] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#C49337] hover:shadow-md">
-                    <div>
-                      <div className="flex items-center justify-between">
-                        <span className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-[#E5DCCB] bg-white text-[#163A5F] transition-colors duration-300 group-hover:border-[#C49337] group-hover:bg-[#163A5F] group-hover:text-[#E5C17B]">
-                          <Icon className="h-5 w-5" aria-hidden="true" />
-                        </span>
-                        <span className="font-serif text-sm font-semibold text-[#B58328]">
-                          {pillar.number}
-                        </span>
+                  <article className="group flex h-full flex-col overflow-hidden rounded-sm border border-[#E5DCCB] bg-[#FCFBF8] transition-all duration-300 hover:-translate-y-1 hover:border-[#C49337] hover:shadow-md">
+                    <div className="border-b border-[#E5DCCB] bg-white">
+                      <PhotoReveal
+                        src={pillar.image}
+                        alt={pillar.alt}
+                        delay={idx * 0.05}
+                        imgClassName="aspect-[16/10] w-full object-cover"
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col justify-between p-7">
+                      <div>
+                        <div className="flex items-center justify-between">
+                          <span className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#E5DCCB] bg-white text-[#163A5F] transition-colors duration-300 group-hover:border-[#C49337] group-hover:bg-[#163A5F] group-hover:text-[#E5C17B]">
+                            <Icon className="h-5 w-5" aria-hidden="true" />
+                          </span>
+                          <span className="font-serif text-sm font-semibold text-[#B58328]">
+                            {pillar.number}
+                          </span>
+                        </div>
+                        <h3 className="mt-4 font-serif text-xl font-semibold leading-snug text-[#163A5F]">
+                          {pillar.title}
+                        </h3>
+                        <p className="mt-2 text-sm leading-relaxed text-[#3D4A58]">
+                          {pillar.description}
+                        </p>
                       </div>
-                      <h3 className="mt-5 font-serif text-xl font-semibold leading-snug text-[#163A5F]">
-                        {pillar.title}
-                      </h3>
-                      <p className="mt-2.5 text-sm leading-relaxed text-[#3D4A58]">
-                        {pillar.description}
-                      </p>
                     </div>
                   </article>
                 </StaggerItem>

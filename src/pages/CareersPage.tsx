@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, Briefcase, Scale, ShieldCheck, Users } from 'lucide-react'
 import { SeoHead } from '../components/SeoHead'
-import { SectionReveal, TextReveal } from '../components/MotionPrimitives'
+import { PhotoReveal, SectionReveal, TextReveal } from '../components/MotionPrimitives'
 import { SITE } from '../config/site'
 
 export function CareersPage() {
@@ -70,10 +70,18 @@ export function CareersPage() {
                 </div>
               </div>
 
-              <div className="shrink-0">
+              <div className="w-full shrink-0 space-y-4 lg:w-80">
+                <div className="overflow-hidden rounded-sm border border-[#DDD4C3] bg-[#FCFBF8] p-2 shadow-xs">
+                  <PhotoReveal
+                    src="/images/about-vision-mentor.png"
+                    alt="HACS mentor walking and talking with a teenager in a sunlit park"
+                    className="rounded-xs"
+                    imgClassName="aspect-[16/10] w-full object-cover"
+                  />
+                </div>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 rounded-sm bg-[#163A5F] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#112D4A]"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-[#163A5F] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#112D4A]"
                 >
                   <span>Express Interest</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />

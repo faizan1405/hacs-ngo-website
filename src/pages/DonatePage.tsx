@@ -13,7 +13,7 @@ import {
 } from 'lucide-react'
 import { SeoHead } from '../components/SeoHead'
 import { PaymentBadges } from '../components/PaymentBadges'
-import { CLASSIC_EASE, Reveal, SectionReveal, TextReveal } from '../components/MotionPrimitives'
+import { CLASSIC_EASE, PhotoReveal, Reveal, SectionReveal, TextReveal } from '../components/MotionPrimitives'
 import { SITE, STRIPE_CONFIG } from '../config/site'
 
 export function DonatePage() {
@@ -282,6 +282,14 @@ export function DonatePage() {
           {/* Right: Offline Giving, Trust & 501(c)(3) Info */}
           <Reveal delay={0.12} className="space-y-6 lg:col-span-5">
             <aside className="space-y-6">
+              <div className="overflow-hidden rounded-sm border border-[#DDD4C3] bg-white p-2 shadow-xs">
+                <PhotoReveal
+                  src="/images/program-certification-prep.jpg"
+                  alt="Smiling young woman holding a framed certification earned through HACS enrichment programs"
+                  className="rounded-xs"
+                  imgClassName="aspect-[16/10] w-full object-cover"
+                />
+              </div>
             <div className="rounded-sm border border-[#DDD4C3] bg-white p-7 shadow-xs">
               <p className="classic-eyebrow">Offline Giving</p>
               <h2 className="mt-3 font-serif text-2xl font-semibold text-[#163A5F]">
