@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { motion } from 'motion/react'
 import {
   ArrowRight,
   Award,
@@ -15,7 +14,6 @@ import {
 import { SeoHead } from '../components/SeoHead'
 import { PaymentBadges } from '../components/PaymentBadges'
 import {
-  CLASSIC_EASE,
   PhotoReveal,
   Reveal,
   SectionReveal,
@@ -83,18 +81,12 @@ export function HomePage() {
       <section className="relative overflow-hidden border-b border-[#E5DCCB] bg-[#FAF7F2]">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 md:py-16 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
           {/* Left Copy */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: CLASSIC_EASE }}
-            className="space-y-6 lg:col-span-6"
-          >
+          <div className="space-y-6 lg:col-span-6">
             <p className="classic-eyebrow">Halo Angels Children&apos;s Services</p>
 
             <TextReveal
               as="h1"
               immediate
-              delay={0.08}
               text="Every Child Deserves More Than a Place to Stay."
               className="font-serif text-4xl font-semibold leading-[1.12] text-[#163A5F] sm:text-5xl lg:text-[3.35rem]"
             />
@@ -130,7 +122,7 @@ export function HomePage() {
                 MDHHS Licensed Agency
               </span>
             </div>
-          </motion.div>
+          </div>
 
           {/* Right Framed Editorial Photo */}
           <div className="lg:col-span-6">
