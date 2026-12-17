@@ -59,6 +59,9 @@ export function TextReveal({
   delay = 0,
   immediate = false,
 }: TextRevealProps) {
+  const ref = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { once: true, amount: 0.15 })
+  const isVisible = immediate || inView
   const words = text.split(' ')
   const Tag = as
 
@@ -67,7 +70,7 @@ export function TextReveal({
     visible: {
       transition: {
         staggerChildren: 0.065,
-        delayChildren: immediate ? 0.18 : delay,
+        delayChildren: immediate ? 0.35 : delay,
       },
     },
   }
@@ -82,28 +85,28 @@ export function TextReveal({
   }
 
   return (
-    <Tag className={className}>
-      <motion.span
-        variants={containerVariants}
-        initial="hidden"
-        {...(immediate
-          ? { animate: 'visible' }
-          : { whileInView: 'visible', viewport: { once: true, amount: 0.25 } })}
-        className="inline"
-      >
-        {words.map((word, index) => (
-          <span
-            key={`${word}-${index}`}
-            className="inline-block overflow-hidden align-bottom pb-[0.08em] -mb-[0.08em]"
-          >
-            <motion.span variants={wordVariants} className="inline-block">
-              {word}
-              {index < words.length - 1 ? '\u00A0' : ''}
-            </motion.span>
-          </span>
-        ))}
-      </motion.span>
-    </Tag>
+    <div ref={ref}>
+      <Tag className={className}>
+        <motion.span
+          variants={containerVariants}
+          initial="hidden"
+          animate={isVisible ? 'visible' : 'hidden'}
+          className="inline"
+        >
+          {words.map((word, index) => (
+            <span
+              key={`${word}-${index}`}
+              className="inline-block overflow-hidden align-bottom pb-[0.08em] -mb-[0.08em]"
+            >
+              <motion.span variants={wordVariants} className="inline-block">
+                {word}
+                {index < words.length - 1 ? '\u00A0' : ''}
+              </motion.span>
+            </span>
+          ))}
+        </motion.span>
+      </Tag>
+    </div>
   )
 }
 
