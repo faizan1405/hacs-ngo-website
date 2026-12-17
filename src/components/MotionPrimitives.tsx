@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react'
-import { motion, useScroll, useSpring } from 'motion/react'
+import { useRef, type ReactNode } from 'react'
+import { motion, useInView, useScroll, useSpring } from 'motion/react'
 
 export const CLASSIC_EASE = [0.16, 1, 0.3, 1] as const
 
@@ -170,39 +170,34 @@ export function PhotoReveal({
   immediate = false,
   loading = 'lazy',
 }: PhotoRevealProps) {
-  const animProps = immediate
-    ? { animate: { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 } }
-    : {
-        whileInView: { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 },
-        viewport: { once: true, amount: 0.2 },
-      }
-
-  const imgAnimProps = immediate
-    ? { animate: { scale: 1 } }
-    : {
-        whileInView: { scale: 1 },
-        viewport: { once: true, amount: 0.2 },
-      }
-
+  const ref = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { once: true, amount: 0.08 })
+  const isVisible = immediate || inView
   const effectiveDelay = immediate ? Math.max(delay, 0.22) : delay
 
   return (
-    <motion.div
-      initial={{ clipPath: 'inset(0% 0% 100% 0%)', opacity: 0.7 }}
-      {...animProps}
-      transition={{ duration: 1.05, delay: effectiveDelay, ease: CLASSIC_EASE }}
-      className={`overflow-hidden ${className}`}
-    >
-      <motion.img
-        src={src}
-        alt={alt}
-        loading={loading}
-        initial={{ scale: 1.16 }}
-        {...imgAnimProps}
-        transition={{ duration: 1.25, delay: effectiveDelay, ease: CLASSIC_EASE }}
-        className={imgClassName}
-      />
-    </motion.div>
+    <div ref={ref} className={`overflow-hidden ${className}`}>
+      <motion.div
+        initial={{ clipPath: 'inset(0% 0% 100% 0%)', opacity: 0.7 }}
+        animate={
+          isVisible
+            ? { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }
+            : { clipPath: 'inset(0% 0% 100% 0%)', opacity: 0.7 }
+        }
+        transition={{ duration: 1.05, delay: effectiveDelay, ease: CLASSIC_EASE }}
+        className="h-full w-full"
+      >
+        <motion.img
+          src={src}
+          alt={alt}
+          loading={loading}
+          initial={{ scale: 1.16 }}
+          animate={isVisible ? { scale: 1 } : { scale: 1.16 }}
+          transition={{ duration: 1.25, delay: effectiveDelay, ease: CLASSIC_EASE }}
+          className={imgClassName}
+        />
+      </motion.div>
+    </div>
   )
 }
 
