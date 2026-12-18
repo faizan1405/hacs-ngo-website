@@ -5,8 +5,7 @@ import { HomePage } from './pages/HomePage'
 import { AboutPage } from './pages/AboutPage'
 import { ProgramsPage } from './pages/ProgramsPage'
 import { GetInvolvedPage } from './pages/GetInvolvedPage'
-import { DonatePage } from './pages/DonatePage'
-import { CareersPage } from './pages/CareersPage'
+import { ComingSoonPage } from './pages/ComingSoonPage'
 import { ContactPage } from './pages/ContactPage'
 import { YouthPortalPage } from './pages/YouthPortalPage'
 import { PoliciesPage } from './pages/PoliciesPage'
@@ -21,8 +20,26 @@ export default function App() {
             <Route path="/about-us" element={<AboutPage />} />
             <Route path="/our-programs" element={<ProgramsPage />} />
             <Route path="/get-involved" element={<GetInvolvedPage />} />
-            <Route path="/donate" element={<DonatePage />} />
-            <Route path="/careers" element={<CareersPage />} />
+            <Route
+              path="/donate"
+              element={
+                <ComingSoonPage
+                  title="Donate Online"
+                  path="/donate"
+                  description="Online Stripe donations are currently being finalized and will be live shortly."
+                />
+              }
+            />
+            <Route
+              path="/careers"
+              element={
+                <ComingSoonPage
+                  title="Careers"
+                  path="/careers"
+                  description="Our Careers & Openings portal is currently being finalized and will be live shortly."
+                />
+              }
+            />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/youth-portal" element={<YouthPortalPage />} />
             <Route path="/privacy-policy" element={<PoliciesPage />} />
